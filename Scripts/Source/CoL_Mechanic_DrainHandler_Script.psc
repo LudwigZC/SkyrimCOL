@@ -111,6 +111,11 @@ Function CheckDraining(bool verbose)
 EndFunction
 
 Event StartDrain(Form drainerForm, Form draineeForm, string draineeName, float arousal=0.0)
+    if draineeForm == None || draineeForm.HasKeyword(blacklistedVictim)
+        Log(draineeName + " has been blacklisted or is unavailable")
+        return
+    endif
+
     UnRegisterForKey(configHandler.hotkeys[0])
     UnRegisterForKey(configHandler.hotkeys[1])
     drainStarted = True
@@ -118,10 +123,6 @@ Event StartDrain(Form drainerForm, Form draineeForm, string draineeName, float a
     Log("Recieved Start Drain Event for " + draineeName)
     Log("Drained by " + (drainerForm as Actor).GetBaseObject().GetName())
     Log("Recieved Victim Arousal: " + arousal)
-    if draineeForm.HasKeyword(blacklistedVictim)
-        Log(draineeName + " has been blacklisted")
-        return
-    endif
     if drainingToDeath
         DrainToDeath(drainerForm, draineeForm, draineeName, arousal)
     elseif draining

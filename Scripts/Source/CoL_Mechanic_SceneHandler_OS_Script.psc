@@ -61,7 +61,7 @@ State Waiting
         endif
 
         currentPartners = ostim.GetActors()
-        currentPartnerArousal = new float[3]
+        currentPartnerArousal = new float[currentPartners.Length]
         int i = 0
         while i < currentPartners.Length
             currentPartnerArousal[i] = iArousal.GetActorArousal(currentPartners[i])
@@ -157,7 +157,7 @@ State Running
 
     Event OnEndState()
         UnregisterForModEvent("ostim_orgasm")
-        UnregisterForModEvent("ostim_end")
+        UnregisterForModEvent("ostim_totalend")
         UnregisterForKey(configHandler.hotkeys[3])
         currentVictims = new Actor[1]
     EndEvent

@@ -1,0 +1,1383 @@
+&==============================Header==============================
+magic_number: 0xfa57c0de
+major_version: 3
+minor_version: 2
+game_id: skyrim
+compilation_time: 1782477862
+src_file_name: CoL_Mechanic_DrainHandler_Script.psc
+user_name: 123
+machine_name: LUDWIG-PLAYGROU
+============================================================
+==============================String table==============================
+String table[282]:
+string_table[0] = 'CoL_Mechanic_DrainHandler_Script', string_table[1] = 'ActiveMagicEffect', string_table[2] = '', string_table[3] = 'conditional', string_table[4] = 'hidden', string_table[5] = 'GetState', string_table[6] = 'String', string_table[7] = 'Function that returns the current state', string_table[8] = '::State', string_table[9] = 'GotoState', string_table[10] = 'None', string_table[11] = 'Function that switches this object to the specified state', string_table[12] = 'newState', string_table[13] = '::NoneVar', string_table[14] = 'onEndState', string_table[15] = 'self', string_table[16] = 'onBeginState', string_table[17] = 'CoL', string_table[18] = 'CoL_PlayerSuccubusQuestScript', string_table[19] = '::CoL_var', string_table[20] = 'iArousal', string_table[21] = 'CoL_Interface_Arousal_Script', string_table[22] = '::iArousal_var', string_table[23] = 'configHandler', string_table[24] = 'CoL_ConfigHandler_Script', string_table[25] = '::configHandler_var', string_table[26] = 'levelHandler', string_table[27] = 'CoL_Mechanic_LevelHandler_Script', string_table[28] = '::levelHandler_var', string_table[29] = 'energyHandler', string_table[30] = 'CoL_Mechanic_EnergyHandler_Script', string_table[31] = '::energyHandler_var', string_table[32] = 'vampireHandler', string_table[33] = 'CoL_Mechanic_VampireHandler_Script', string_table[34] = '::vampireHandler_var', string_table[35] = 'widgetHandler', string_table[36] = 'CoL_UI_Widget_Script', string_table[37] = '::widgetHandler_var', string_table[38] = 'soulTrap', string_table[39] = 'Spell', string_table[40] = '::soulTrap_var', string_table[41] = 'blacklistedVictim', string_table[42] = 'Keyword', string_table[43] = '::blacklistedVictim_var', string_table[44] = 'CurrentFollowerFaction', string_table[45] = 'Faction', string_table[46] = '::CurrentFollowerFaction_var', string_table[47] = 'CurrentHireling', string_table[48] = '::CurrentHireling_var', string_table[49] = 'drainToDeathVFX', string_table[50] = 'VisualEffect', string_table[51] = '::drainToDeathVFX_var', string_table[52] = 'gentleDrainer', string_table[53] = 'Perk', string_table[54] = '::gentleDrainer_var', string_table[55] = 'slakeThirst', string_table[56] = '::slakeThirst_var', string_table[57] = 'EssenceExtraction', string_table[58] = '::EssenceExtraction_var', string_table[59] = 'DeadlyRevelry', string_table[60] = 'Perk[]', string_table[61] = '::DeadlyRevelry_var', string_table[62] = 'MorbidRecovery', string_table[63] = '::MorbidRecovery_var', string_table[64] = 'drainToDeathVictim', string_table[65] = 'Actor[]', string_table[66] = 'drainStarted', string_table[67] = 'Bool', string_table[68] = 'draining', string_table[69] = 'drainingToDeath', string_table[70] = 'vampireKeyword', string_table[71] = '::vampireKeyword_var', string_table[72] = 'Log', string_table[73] = 'msg', string_table[74] = 'Drain Handler - ', string_table[75] = '::temp1', string_table[76] = 'OnEffectStart', string_table[77] = 'akCaster', string_table[78] = 'Actor', string_table[79] = 'akTarget', string_table[80] = 'Started', string_table[81] = 'Maintenance', string_table[82] = 'OnEffectFinish', string_table[83] = 'Stopped', string_table[84] = 'Maintenance Running', string_table[85] = 'GetKeyword', string_table[86] = 'vampire', string_table[87] = 'RegisterForModEvent', string_table[88] = 'CoL_GameLoad', string_table[89] = 'CoL_startDrain', string_table[90] = 'StartDrain', string_table[91] = 'CoL_endDrain', string_table[92] = 'EndDrain', string_table[93] = 'CoL_Energy_Updated', string_table[94] = 'energyUpdated', string_table[95] = 'CoL_startScene', string_table[96] = 'StartScene', string_table[97] = 'CoL_endScene', string_table[98] = 'EndScene', string_table[99] = 'CoL_Transform', string_table[100] = 'ProcessTransform', string_table[101] = 'CheckDraining', string_table[102] = 'RegisterForKey', string_table[103] = 'Int[]', string_table[104] = 'hotkeys', string_table[105] = '::temp2', string_table[106] = 'Int', string_table[107] = '::temp3', string_table[108] = 'UnRegisterForKey', string_table[109] = 'OnKeyDown', string_table[110] = 'keyCode', string_table[111] = '::temp0', string_table[112] = 'CoL_Global_Utils', string_table[113] = 'IsMenuOpen', string_table[114] = 'lockDrainType', string_table[115] = 'verbose', string_table[116] = 'drainNotificationsEnabled', string_table[117] = 'drainCode', string_table[118] = 'Debug', string_table[119] = 'Notification', string_table[120] = 'Draining To Death Enabled', string_table[121] = 'GoToState', string_table[122] = 'DrainingToDeath', string_table[123] = 'Draining Enabled', string_table[124] = 'Draining', string_table[125] = 'Draining Disabled', string_table[126] = 'UpdateColor', string_table[127] = 'Finished Checking Drain State', string_table[128] = 'drainerForm', string_table[129] = 'Form', string_table[130] = 'draineeForm', string_table[131] = 'draineeName', string_table[132] = 'arousal', string_table[133] = 'Float', string_table[134] = 'Recieved Start Drain Event for ', string_table[135] = 'Drained by ', string_table[136] = 'GetName', string_table[137] = '::temp4', string_table[138] = 'GetBaseObject', string_table[139] = '::temp5', string_table[140] = 'Recieved Victim Arousal: ', string_table[141] = '::temp6', string_table[142] = 'HasKeyword', string_table[143] = ' has been blacklisted', string_table[144] = 'DrainToDeath', string_table[145] = 'NormalDrain', string_table[146] = 'EndDrainToDeath', string_table[147] = 'EndNormalDrain', string_table[148] = 'playerEnergyCurrent', string_table[149] = 'playerEnergyMax', string_table[150] = 'drainee', string_table[151] = 'StorageUtil', string_table[152] = 'SetIntValue', string_table[153] = 'CoL_activeParticipant', string_table[154] = 'drainAmounts', string_table[155] = 'Float[]', string_table[156] = 'CalculateDrainAmount', string_table[157] = 'processMorbidRecovery', string_table[158] = '::temp7', string_table[159] = 'applyDrainSpell', string_table[160] = 'gainXP', string_table[161] = 'energyConversionMult', string_table[162] = 'energyConversionRate', string_table[163] = 'efficientFeeder', string_table[164] = '::temp9', string_table[165] = '::temp10', string_table[166] = 'doVampireDrain', string_table[167] = 'Recieved End Drain Event for ', string_table[168] = 'ActorBase', string_table[169] = 'GetActorBase', string_table[170] = 'UnsetIntValue', string_table[171] = 'AddToFaction', string_table[172] = 'drainVictimFaction', string_table[173] = 'Victim has already been drained to death', string_table[174] = 'PapyrusUtil', string_table[175] = 'PushActor', string_table[176] = '::temp8', string_table[177] = 'isEssential', string_table[178] = 'Victim is essential', string_table[179] = 'notifyMsg', string_table[180] = '::temp11', string_table[181] = ' is protected by the weave of fate', string_table[182] = 'IsInFaction', string_table[183] = '::temp12', string_table[184] = 'Victim has been drained', string_table[185] = ' and cannot be drained again', string_table[186] = 'Play', string_table[187] = '::temp14', string_table[188] = '::temp15', string_table[189] = 'finalDrainToDeathMult', string_table[190] = 'drainToDeathMult', string_table[191] = 'HasPerk', string_table[192] = 'playerRef', string_table[193] = '::temp17', string_table[194] = 'Utility', string_table[195] = 'Wait', string_table[196] = 'drainToDeathDelay', string_table[197] = 'drainer', string_table[198] = 'Cast', string_table[199] = 'ObjectReference', string_table[200] = 'Recieved End Drain To Death Event for ', string_table[201] = 'Killing ', string_table[202] = 'Can't kill essential. Dealing damage instead', string_table[203] = 'Victim already drained. Skipping...', string_table[204] = 'DamageActorValue', string_table[205] = 'Health', string_table[206] = 'GetActorValue', string_table[207] = '::temp13', string_table[208] = 'drainToDeathCrime', string_table[209] = 'DrainerIsDetected', string_table[210] = 'Blaming drainer', string_table[211] = 'Kill', string_table[212] = 'No blame drain', string_table[213] = 'KillSilent', string_table[214] = 'detectors', string_table[215] = 'SPE_Actor', string_table[216] = 'GetDetectedBy', string_table[217] = 'i', string_table[218] = 'IsValidDetector', string_table[219] = 'detector', string_table[220] = 'detectorName', string_table[221] = 'Drainer is detected by: ', string_table[222] = 'GetRaceType', string_table[223] = 'Human', string_table[224] = ' is not Human', string_table[225] = ' is drainee', string_table[226] = 'IsPlayerTeammate', string_table[227] = ' is a teammate', string_table[228] = 'GetIntValue', string_table[229] = ' is an active participant', string_table[230] = 'HasLoS', string_table[231] = ' does not have LOS', string_table[232] = 'GetDistance', string_table[233] = 'drainToDeathDetectionRange', string_table[234] = ' is too far away', string_table[235] = ' is a valid detector', string_table[236] = 'drainFeedsVampire', string_table[237] = 'Feed', string_table[238] = 'drainAmount', string_table[239] = 'playerHealthMax', string_table[240] = 'GetActorValueMax', string_table[241] = 'playerStaminaMax', string_table[242] = 'Stamina', string_table[243] = 'playerMagickaMax', string_table[244] = 'Magicka', string_table[245] = 'RestoreActorValue', string_table[246] = 'Is3DLoaded', string_table[247] = 'Drain spell skipped - victim unavailable after delay', string_table[248] = 'RemoveSpell', string_table[249] = 'drainHealthSpell', string_table[250] = 'drainDuration', string_table[251] = 'drainDurationInGameTime', string_table[252] = 'removalday', string_table[253] = 'GetValue', string_table[254] = 'GlobalVariable', string_table[255] = 'GameDaysPassed', string_table[256] = 'SetFloatValue', string_table[257] = 'CoL_drainAmount', string_table[258] = 'CoL_drainRemovalDay', string_table[259] = 'AddSpell', string_table[260] = 'drainVictim', string_table[261] = 'returnValues', string_table[262] = 'victimHealth', string_table[263] = 'GetBaseActorValue', string_table[264] = 'victimCurrentHealth', string_table[265] = 'succubusArousal', string_table[266] = 'GetActorArousal', string_table[267] = 'Succubus Arousal: ', string_table[268] = 'healthDrainMult', string_table[269] = 'drainArousalMult', string_table[270] = 'minHealthPercent', string_table[271] = 'existingDrain', string_table[272] = 'GetFloatValue', string_table[273] = 'Existing drain value: ', string_table[274] = 'Final Drain Amount: ', string_table[275] = 'newEnergy', string_table[276] = 'maxEnergy', string_table[277] = 'deadlyDrainWhenTransformed', string_table[278] = 'isTransformed', string_table[279] = 'energyPercentage', string_table[280] = 'forcedDrainToDeathMinimum', string_table[281] = 'forcedDrainMinimum'
+
+============================================================
+==============================Debug Info==============================
+modification_time: 1616261626
+functions[24]: 
+	object name: 'CoL_Mechanic_DrainHandler_Script'
+	state name: ''
+	func name: 'GetState'
+	type: 0
+	instruction count: 0
+
+	object name: 'CoL_Mechanic_DrainHandler_Script'
+	state name: ''
+	func name: 'GotoState'
+	type: 0
+	instruction count: 0
+
+	object name: 'CoL_Mechanic_DrainHandler_Script'
+	state name: ''
+	func name: 'Log'
+	type: 0
+	instruction count: 0
+
+	object name: 'CoL_Mechanic_DrainHandler_Script'
+	state name: ''
+	func name: 'OnEffectStart'
+	type: 0
+	instruction count: 0
+
+	object name: 'CoL_Mechanic_DrainHandler_Script'
+	state name: ''
+	func name: 'OnEffectFinish'
+	type: 0
+	instruction count: 0
+
+	object name: 'CoL_Mechanic_DrainHandler_Script'
+	state name: ''
+	func name: 'Maintenance'
+	type: 0
+	instruction count: 0
+
+	object name: 'CoL_Mechanic_DrainHandler_Script'
+	state name: ''
+	func name: 'StartScene'
+	type: 0
+	instruction count: 0
+
+	object name: 'CoL_Mechanic_DrainHandler_Script'
+	state name: ''
+	func name: 'EndScene'
+	type: 0
+	instruction count: 0
+
+	object name: 'CoL_Mechanic_DrainHandler_Script'
+	state name: ''
+	func name: 'OnKeyDown'
+	type: 0
+	instruction count: 0
+
+	object name: 'CoL_Mechanic_DrainHandler_Script'
+	state name: ''
+	func name: 'CheckDraining'
+	type: 0
+	instruction count: 0
+
+	object name: 'CoL_Mechanic_DrainHandler_Script'
+	state name: ''
+	func name: 'StartDrain'
+	type: 0
+	instruction count: 0
+
+	object name: 'CoL_Mechanic_DrainHandler_Script'
+	state name: ''
+	func name: 'EndDrain'
+	type: 0
+	instruction count: 0
+
+	object name: 'CoL_Mechanic_DrainHandler_Script'
+	state name: ''
+	func name: 'NormalDrain'
+	type: 0
+	instruction count: 0
+
+	object name: 'CoL_Mechanic_DrainHandler_Script'
+	state name: ''
+	func name: 'EndNormalDrain'
+	type: 0
+	instruction count: 0
+
+	object name: 'CoL_Mechanic_DrainHandler_Script'
+	state name: ''
+	func name: 'DrainToDeath'
+	type: 0
+	instruction count: 0
+
+	object name: 'CoL_Mechanic_DrainHandler_Script'
+	state name: ''
+	func name: 'EndDrainToDeath'
+	type: 0
+	instruction count: 0
+
+	object name: 'CoL_Mechanic_DrainHandler_Script'
+	state name: ''
+	func name: 'DrainerIsDetected'
+	type: 0
+	instruction count: 0
+
+	object name: 'CoL_Mechanic_DrainHandler_Script'
+	state name: ''
+	func name: 'IsValidDetector'
+	type: 0
+	instruction count: 0
+
+	object name: 'CoL_Mechanic_DrainHandler_Script'
+	state name: ''
+	func name: 'doVampireDrain'
+	type: 0
+	instruction count: 0
+
+	object name: 'CoL_Mechanic_DrainHandler_Script'
+	state name: ''
+	func name: 'processMorbidRecovery'
+	type: 0
+	instruction count: 0
+
+	object name: 'CoL_Mechanic_DrainHandler_Script'
+	state name: ''
+	func name: 'applyDrainSpell'
+	type: 0
+	instruction count: 0
+
+	object name: 'CoL_Mechanic_DrainHandler_Script'
+	state name: ''
+	func name: 'CalculateDrainAmount'
+	type: 0
+	instruction count: 0
+
+	object name: 'CoL_Mechanic_DrainHandler_Script'
+	state name: ''
+	func name: 'energyUpdated'
+	type: 0
+	instruction count: 0
+
+	object name: 'CoL_Mechanic_DrainHandler_Script'
+	state name: ''
+	func name: 'ProcessTransform'
+	type: 0
+	instruction count: 0
+	
+============================================================
+==============================Objects==============================
+Objects[1]:
+	name: 'CoL_Mechanic_DrainHandler_Script'
+	size: 0x1f07
+	parent: 'ActiveMagicEffect'
+	doc: ''
+	user flags(0x0): []
+	auto state name: ''
+	variables[22]:
+		name: '::CoL_var'
+		type name: 'CoL_PlayerSuccubusQuestScript'
+		user flags(0): []
+		data: none
+		
+		name: '::iArousal_var'
+		type name: 'CoL_Interface_Arousal_Script'
+		user flags(0): []
+		data: none
+		
+		name: '::configHandler_var'
+		type name: 'CoL_ConfigHandler_Script'
+		user flags(0): []
+		data: none
+		
+		name: '::levelHandler_var'
+		type name: 'CoL_Mechanic_LevelHandler_Script'
+		user flags(0): []
+		data: none
+		
+		name: '::energyHandler_var'
+		type name: 'CoL_Mechanic_EnergyHandler_Script'
+		user flags(0): []
+		data: none
+		
+		name: '::vampireHandler_var'
+		type name: 'CoL_Mechanic_VampireHandler_Script'
+		user flags(0): []
+		data: none
+		
+		name: '::widgetHandler_var'
+		type name: 'CoL_UI_Widget_Script'
+		user flags(0): []
+		data: none
+		
+		name: '::soulTrap_var'
+		type name: 'Spell'
+		user flags(0): []
+		data: none
+		
+		name: '::blacklistedVictim_var'
+		type name: 'Keyword'
+		user flags(0): []
+		data: none
+		
+		name: '::CurrentFollowerFaction_var'
+		type name: 'Faction'
+		user flags(0): []
+		data: none
+		
+		name: '::CurrentHireling_var'
+		type name: 'Faction'
+		user flags(0): []
+		data: none
+		
+		name: '::drainToDeathVFX_var'
+		type name: 'VisualEffect'
+		user flags(0): []
+		data: none
+		
+		name: '::gentleDrainer_var'
+		type name: 'Perk'
+		user flags(0): []
+		data: none
+		
+		name: '::slakeThirst_var'
+		type name: 'Perk'
+		user flags(0): []
+		data: none
+		
+		name: '::EssenceExtraction_var'
+		type name: 'Perk'
+		user flags(0): []
+		data: none
+		
+		name: '::DeadlyRevelry_var'
+		type name: 'Perk[]'
+		user flags(0): []
+		data: none
+		
+		name: '::MorbidRecovery_var'
+		type name: 'Perk[]'
+		user flags(0): []
+		data: none
+		
+		name: 'drainToDeathVictim'
+		type name: 'Actor[]'
+		user flags(0): []
+		data: none
+		
+		name: 'drainStarted'
+		type name: 'Bool'
+		user flags(0): []
+		data: boolean(00)
+		
+		name: 'draining'
+		type name: 'Bool'
+		user flags(0): []
+		data: boolean(00)
+		
+		name: 'drainingToDeath'
+		type name: 'Bool'
+		user flags(0): []
+		data: boolean(00)
+		
+		name: '::vampireKeyword_var'
+		type name: 'Keyword'
+		user flags(0): []
+		data: none
+		
+	properties[18]: 
+		name: 'CoL'
+		type name: 'CoL_PlayerSuccubusQuestScript'
+		doc string: ''
+		user flags(0x0): []
+		flags(0x07): '['Read', 'Write', 'AutoVar']'
+		auto var name: '::CoL_var'
+		
+		name: 'iArousal'
+		type name: 'CoL_Interface_Arousal_Script'
+		doc string: ''
+		user flags(0x0): []
+		flags(0x07): '['Read', 'Write', 'AutoVar']'
+		auto var name: '::iArousal_var'
+		
+		name: 'configHandler'
+		type name: 'CoL_ConfigHandler_Script'
+		doc string: ''
+		user flags(0x0): []
+		flags(0x07): '['Read', 'Write', 'AutoVar']'
+		auto var name: '::configHandler_var'
+		
+		name: 'levelHandler'
+		type name: 'CoL_Mechanic_LevelHandler_Script'
+		doc string: ''
+		user flags(0x0): []
+		flags(0x07): '['Read', 'Write', 'AutoVar']'
+		auto var name: '::levelHandler_var'
+		
+		name: 'energyHandler'
+		type name: 'CoL_Mechanic_EnergyHandler_Script'
+		doc string: ''
+		user flags(0x0): []
+		flags(0x07): '['Read', 'Write', 'AutoVar']'
+		auto var name: '::energyHandler_var'
+		
+		name: 'vampireHandler'
+		type name: 'CoL_Mechanic_VampireHandler_Script'
+		doc string: ''
+		user flags(0x0): []
+		flags(0x07): '['Read', 'Write', 'AutoVar']'
+		auto var name: '::vampireHandler_var'
+		
+		name: 'widgetHandler'
+		type name: 'CoL_UI_Widget_Script'
+		doc string: ''
+		user flags(0x0): []
+		flags(0x07): '['Read', 'Write', 'AutoVar']'
+		auto var name: '::widgetHandler_var'
+		
+		name: 'soulTrap'
+		type name: 'Spell'
+		doc string: ''
+		user flags(0x0): []
+		flags(0x07): '['Read', 'Write', 'AutoVar']'
+		auto var name: '::soulTrap_var'
+		
+		name: 'blacklistedVictim'
+		type name: 'Keyword'
+		doc string: ''
+		user flags(0x0): []
+		flags(0x07): '['Read', 'Write', 'AutoVar']'
+		auto var name: '::blacklistedVictim_var'
+		
+		name: 'CurrentFollowerFaction'
+		type name: 'Faction'
+		doc string: ''
+		user flags(0x0): []
+		flags(0x07): '['Read', 'Write', 'AutoVar']'
+		auto var name: '::CurrentFollowerFaction_var'
+		
+		name: 'CurrentHireling'
+		type name: 'Faction'
+		doc string: ''
+		user flags(0x0): []
+		flags(0x07): '['Read', 'Write', 'AutoVar']'
+		auto var name: '::CurrentHireling_var'
+		
+		name: 'drainToDeathVFX'
+		type name: 'VisualEffect'
+		doc string: ''
+		user flags(0x0): []
+		flags(0x07): '['Read', 'Write', 'AutoVar']'
+		auto var name: '::drainToDeathVFX_var'
+		
+		name: 'gentleDrainer'
+		type name: 'Perk'
+		doc string: ''
+		user flags(0x0): []
+		flags(0x07): '['Read', 'Write', 'AutoVar']'
+		auto var name: '::gentleDrainer_var'
+		
+		name: 'slakeThirst'
+		type name: 'Perk'
+		doc string: ''
+		user flags(0x0): []
+		flags(0x07): '['Read', 'Write', 'AutoVar']'
+		auto var name: '::slakeThirst_var'
+		
+		name: 'EssenceExtraction'
+		type name: 'Perk'
+		doc string: ''
+		user flags(0x0): []
+		flags(0x07): '['Read', 'Write', 'AutoVar']'
+		auto var name: '::EssenceExtraction_var'
+		
+		name: 'DeadlyRevelry'
+		type name: 'Perk[]'
+		doc string: ''
+		user flags(0x0): []
+		flags(0x07): '['Read', 'Write', 'AutoVar']'
+		auto var name: '::DeadlyRevelry_var'
+		
+		name: 'MorbidRecovery'
+		type name: 'Perk[]'
+		doc string: ''
+		user flags(0x0): []
+		flags(0x07): '['Read', 'Write', 'AutoVar']'
+		auto var name: '::MorbidRecovery_var'
+		
+		name: 'vampireKeyword'
+		type name: 'Keyword'
+		doc string: ''
+		user flags(0x1): ['Hidden']
+		flags(0x07): '['Read', 'Write', 'AutoVar']'
+		auto var name: '::vampireKeyword_var'
+		
+	states[1]:
+		name: ''
+		functions[24]:
+			name: 'GetState'
+			typ: 'String'
+			doc: 'Function that returns the current state'
+			user_flags(0x0): []
+			flags(0x00): []
+			params count: '0'
+			locals count: '0'
+			instructions count: '1'
+				opcode: 'ret', args: [ident(::State)]
+			
+			name: 'GotoState'
+			typ: 'None'
+			doc: 'Function that switches this object to the specified state'
+			user_flags(0x0): []
+			flags(0x00): []
+			params count: '1'
+				String newState
+			locals count: '1'
+				None ::NoneVar
+			instructions count: '3'
+				opcode: 'callmethod', args: [ident(onEndState), ident(self), ident(::NoneVar), integer(0)]
+				opcode: 'assign', args: [ident(::State), ident(newState)]
+				opcode: 'callmethod', args: [ident(onBeginState), ident(self), ident(::NoneVar), integer(0)]
+			
+			name: 'Log'
+			typ: 'None'
+			doc: ''
+			user_flags(0x0): []
+			flags(0x00): []
+			params count: '1'
+				String msg
+			locals count: '2'
+				None ::NoneVar
+				String ::temp1
+			instructions count: '2'
+				opcode: 'strcat', args: [ident(::temp1), string('Drain Handler - '), ident(msg)]
+				opcode: 'callmethod', args: [ident(Log), ident(::CoL_var), ident(::NoneVar), integer(1), ident(::temp1)]
+			
+			name: 'OnEffectStart'
+			typ: 'None'
+			doc: ''
+			user_flags(0x0): []
+			flags(0x00): []
+			params count: '2'
+				Actor akCaster
+				Actor akTarget
+			locals count: '1'
+				None ::NoneVar
+			instructions count: '2'
+				opcode: 'callmethod', args: [ident(Log), ident(self), ident(::NoneVar), integer(1), string('Started')]
+				opcode: 'callmethod', args: [ident(Maintenance), ident(self), ident(::NoneVar), integer(0)]
+			
+			name: 'OnEffectFinish'
+			typ: 'None'
+			doc: ''
+			user_flags(0x0): []
+			flags(0x00): []
+			params count: '2'
+				Actor akCaster
+				Actor akTarget
+			locals count: '1'
+				None ::NoneVar
+			instructions count: '1'
+				opcode: 'callmethod', args: [ident(Log), ident(self), ident(::NoneVar), integer(1), string('Stopped')]
+			
+			name: 'Maintenance'
+			typ: 'None'
+			doc: ''
+			user_flags(0x0): []
+			flags(0x00): []
+			params count: '0'
+			locals count: '2'
+				None ::NoneVar
+				Keyword ::temp1
+			instructions count: '11'
+				opcode: 'callmethod', args: [ident(Log), ident(self), ident(::NoneVar), integer(1), string('Maintenance Running')]
+				opcode: 'callstatic', args: [ident(Keyword), ident(GetKeyword), ident(::temp1), integer(1), string('vampire')]
+				opcode: 'assign', args: [ident(::vampireKeyword_var), ident(::temp1)]
+				opcode: 'callmethod', args: [ident(RegisterForModEvent), ident(self), ident(::NoneVar), integer(2), string('CoL_GameLoad'), string('Maintenance')]
+				opcode: 'callmethod', args: [ident(RegisterForModEvent), ident(self), ident(::NoneVar), integer(2), string('CoL_startDrain'), string('StartDrain')]
+				opcode: 'callmethod', args: [ident(RegisterForModEvent), ident(self), ident(::NoneVar), integer(2), string('CoL_endDrain'), string('EndDrain')]
+				opcode: 'callmethod', args: [ident(RegisterForModEvent), ident(self), ident(::NoneVar), integer(2), string('CoL_Energy_Updated'), string('energyUpdated')]
+				opcode: 'callmethod', args: [ident(RegisterForModEvent), ident(self), ident(::NoneVar), integer(2), string('CoL_startScene'), string('StartScene')]
+				opcode: 'callmethod', args: [ident(RegisterForModEvent), ident(self), ident(::NoneVar), integer(2), string('CoL_endScene'), string('EndScene')]
+				opcode: 'callmethod', args: [ident(RegisterForModEvent), ident(self), ident(::NoneVar), integer(2), string('CoL_Transform'), string('ProcessTransform')]
+				opcode: 'callmethod', args: [ident(CheckDraining), ident(self), ident(::NoneVar), integer(1), boolean(00)]
+			
+			name: 'StartScene'
+			typ: 'None'
+			doc: ''
+			user_flags(0x0): []
+			flags(0x00): []
+			params count: '0'
+			locals count: '4'
+				None ::NoneVar
+				Int[] ::temp1
+				Int ::temp2
+				Actor[] ::temp3
+			instructions count: '8'
+				opcode: 'propget', args: [ident(hotkeys), ident(::configHandler_var), ident(::temp1)]
+				opcode: 'array_getelement', args: [ident(::temp2), ident(::temp1), integer(0)]
+				opcode: 'callmethod', args: [ident(RegisterForKey), ident(self), ident(::NoneVar), integer(1), ident(::temp2)]
+				opcode: 'propget', args: [ident(hotkeys), ident(::configHandler_var), ident(::temp1)]
+				opcode: 'array_getelement', args: [ident(::temp2), ident(::temp1), integer(1)]
+				opcode: 'callmethod', args: [ident(RegisterForKey), ident(self), ident(::NoneVar), integer(1), ident(::temp2)]
+				opcode: 'array_create', args: [ident(::temp3), integer(1)]
+				opcode: 'assign', args: [ident(drainToDeathVictim), ident(::temp3)]
+			
+			name: 'EndScene'
+			typ: 'None'
+			doc: ''
+			user_flags(0x0): []
+			flags(0x00): []
+			params count: '0'
+			locals count: '4'
+				None ::NoneVar
+				Int[] ::temp1
+				Int ::temp2
+				Actor[] ::temp3
+			instructions count: '8'
+				opcode: 'propget', args: [ident(hotkeys), ident(::configHandler_var), ident(::temp1)]
+				opcode: 'array_getelement', args: [ident(::temp2), ident(::temp1), integer(0)]
+				opcode: 'callmethod', args: [ident(UnRegisterForKey), ident(self), ident(::NoneVar), integer(1), ident(::temp2)]
+				opcode: 'propget', args: [ident(hotkeys), ident(::configHandler_var), ident(::temp1)]
+				opcode: 'array_getelement', args: [ident(::temp2), ident(::temp1), integer(1)]
+				opcode: 'callmethod', args: [ident(UnRegisterForKey), ident(self), ident(::NoneVar), integer(1), ident(::temp2)]
+				opcode: 'array_create', args: [ident(::temp3), integer(1)]
+				opcode: 'assign', args: [ident(drainToDeathVictim), ident(::temp3)]
+			
+			name: 'OnKeyDown'
+			typ: 'None'
+			doc: ''
+			user_flags(0x0): []
+			flags(0x00): []
+			params count: '1'
+				Int keyCode
+			locals count: '4'
+				Bool ::temp0
+				Int[] ::temp1
+				Int ::temp2
+				None ::NoneVar
+			instructions count: '23'
+				opcode: 'callstatic', args: [ident(CoL_Global_Utils), ident(IsMenuOpen), ident(::temp0), integer(0)]
+				opcode: 'jmpf', args: [ident(::temp0), integer(2)]
+				opcode: 'ret', args: [none]
+				opcode: 'propget', args: [ident(hotkeys), ident(::configHandler_var), ident(::temp1)]
+				opcode: 'array_getelement', args: [ident(::temp2), ident(::temp1), integer(0)]
+				opcode: 'cmp_eq', args: [ident(::temp0), ident(keyCode), ident(::temp2)]
+				opcode: 'jmpf', args: [ident(::temp0), integer(7)]
+				opcode: 'propget', args: [ident(lockDrainType), ident(::configHandler_var), ident(::temp0)]
+				opcode: 'jmpf', args: [ident(::temp0), integer(2)]
+				opcode: 'ret', args: [none]
+				opcode: 'not', args: [ident(::temp0), ident(draining)]
+				opcode: 'assign', args: [ident(draining), ident(::temp0)]
+				opcode: 'jmp', args: [integer(10)]
+				opcode: 'propget', args: [ident(hotkeys), ident(::configHandler_var), ident(::temp1)]
+				opcode: 'array_getelement', args: [ident(::temp2), ident(::temp1), integer(1)]
+				opcode: 'cmp_eq', args: [ident(::temp0), ident(keyCode), ident(::temp2)]
+				opcode: 'jmpf', args: [ident(::temp0), integer(6)]
+				opcode: 'propget', args: [ident(lockDrainType), ident(::configHandler_var), ident(::temp0)]
+				opcode: 'jmpf', args: [ident(::temp0), integer(2)]
+				opcode: 'ret', args: [none]
+				opcode: 'not', args: [ident(::temp0), ident(drainingToDeath)]
+				opcode: 'assign', args: [ident(drainingToDeath), ident(::temp0)]
+				opcode: 'callmethod', args: [ident(CheckDraining), ident(self), ident(::NoneVar), integer(1), boolean(01)]
+			
+			name: 'CheckDraining'
+			typ: 'None'
+			doc: ''
+			user_flags(0x0): []
+			flags(0x00): []
+			params count: '1'
+				Bool verbose
+			locals count: '4'
+				Bool ::temp0
+				Bool ::temp1
+				Int drainCode
+				None ::NoneVar
+			instructions count: '24'
+				opcode: 'assign', args: [ident(::temp0), ident(verbose)]
+				opcode: 'jmpf', args: [ident(::temp0), integer(3)]
+				opcode: 'propget', args: [ident(drainNotificationsEnabled), ident(::configHandler_var), ident(::temp1)]
+				opcode: 'assign', args: [ident(::temp0), ident(::temp1)]
+				opcode: 'assign', args: [ident(verbose), ident(::temp0)]
+				opcode: 'assign', args: [ident(drainCode), integer(-1)]
+				opcode: 'jmpf', args: [ident(drainingToDeath), integer(6)]
+				opcode: 'jmpf', args: [ident(verbose), integer(2)]
+				opcode: 'callstatic', args: [ident(Debug), ident(Notification), ident(::NoneVar), integer(1), string('Draining To Death Enabled')]
+				opcode: 'callmethod', args: [ident(GoToState), ident(self), ident(::NoneVar), integer(1), string('DrainingToDeath')]
+				opcode: 'assign', args: [ident(drainCode), integer(2)]
+				opcode: 'jmp', args: [integer(11)]
+				opcode: 'jmpf', args: [ident(draining), integer(6)]
+				opcode: 'jmpf', args: [ident(verbose), integer(2)]
+				opcode: 'callstatic', args: [ident(Debug), ident(Notification), ident(::NoneVar), integer(1), string('Draining Enabled')]
+				opcode: 'callmethod', args: [ident(GoToState), ident(self), ident(::NoneVar), integer(1), string('Draining')]
+				opcode: 'assign', args: [ident(drainCode), integer(1)]
+				opcode: 'jmp', args: [integer(5)]
+				opcode: 'jmpf', args: [ident(verbose), integer(2)]
+				opcode: 'callstatic', args: [ident(Debug), ident(Notification), ident(::NoneVar), integer(1), string('Draining Disabled')]
+				opcode: 'callmethod', args: [ident(GoToState), ident(self), ident(::NoneVar), integer(1), string('')]
+				opcode: 'assign', args: [ident(drainCode), integer(0)]
+				opcode: 'callmethod', args: [ident(UpdateColor), ident(::widgetHandler_var), ident(::NoneVar), integer(1), ident(drainCode)]
+				opcode: 'callmethod', args: [ident(Log), ident(self), ident(::NoneVar), integer(1), string('Finished Checking Drain State')]
+			
+			name: 'StartDrain'
+			typ: 'None'
+			doc: ''
+			user_flags(0x0): []
+			flags(0x00): []
+			params count: '4'
+				Form drainerForm
+				Form draineeForm
+				String draineeName
+				Float arousal
+			locals count: '7'
+				None ::NoneVar
+				Int[] ::temp1
+				Int ::temp2
+				String ::temp3
+				Form ::temp4
+				Actor ::temp5
+				Bool ::temp6
+			instructions count: '27'
+				opcode: 'propget', args: [ident(hotkeys), ident(::configHandler_var), ident(::temp1)]
+				opcode: 'array_getelement', args: [ident(::temp2), ident(::temp1), integer(0)]
+				opcode: 'callmethod', args: [ident(UnRegisterForKey), ident(self), ident(::NoneVar), integer(1), ident(::temp2)]
+				opcode: 'propget', args: [ident(hotkeys), ident(::configHandler_var), ident(::temp1)]
+				opcode: 'array_getelement', args: [ident(::temp2), ident(::temp1), integer(1)]
+				opcode: 'callmethod', args: [ident(UnRegisterForKey), ident(self), ident(::NoneVar), integer(1), ident(::temp2)]
+				opcode: 'assign', args: [ident(drainStarted), boolean(01)]
+				opcode: 'strcat', args: [ident(::temp3), string('Recieved Start Drain Event for '), ident(draineeName)]
+				opcode: 'callmethod', args: [ident(Log), ident(self), ident(::NoneVar), integer(1), ident(::temp3)]
+				opcode: 'cast', args: [ident(::temp5), ident(drainerForm)]
+				opcode: 'callmethod', args: [ident(GetBaseObject), ident(::temp5), ident(::temp4), integer(0)]
+				opcode: 'callmethod', args: [ident(GetName), ident(::temp4), ident(::temp3), integer(0)]
+				opcode: 'strcat', args: [ident(::temp3), string('Drained by '), ident(::temp3)]
+				opcode: 'callmethod', args: [ident(Log), ident(self), ident(::NoneVar), integer(1), ident(::temp3)]
+				opcode: 'cast', args: [ident(::temp3), ident(arousal)]
+				opcode: 'strcat', args: [ident(::temp3), string('Recieved Victim Arousal: '), ident(::temp3)]
+				opcode: 'callmethod', args: [ident(Log), ident(self), ident(::NoneVar), integer(1), ident(::temp3)]
+				opcode: 'callmethod', args: [ident(HasKeyword), ident(draineeForm), ident(::temp6), integer(1), ident(::blacklistedVictim_var)]
+				opcode: 'jmpf', args: [ident(::temp6), integer(4)]
+				opcode: 'strcat', args: [ident(::temp3), ident(draineeName), string(' has been blacklisted')]
+				opcode: 'callmethod', args: [ident(Log), ident(self), ident(::NoneVar), integer(1), ident(::temp3)]
+				opcode: 'ret', args: [none]
+				opcode: 'jmpf', args: [ident(drainingToDeath), integer(3)]
+				opcode: 'callmethod', args: [ident(DrainToDeath), ident(self), ident(::NoneVar), integer(4), ident(drainerForm), ident(draineeForm), ident(draineeName), ident(arousal)]
+				opcode: 'jmp', args: [integer(3)]
+				opcode: 'jmpf', args: [ident(draining), integer(2)]
+				opcode: 'callmethod', args: [ident(NormalDrain), ident(self), ident(::NoneVar), integer(4), ident(drainerForm), ident(draineeForm), ident(draineeName), ident(arousal)]
+			
+			name: 'EndDrain'
+			typ: 'None'
+			doc: ''
+			user_flags(0x0): []
+			flags(0x00): []
+			params count: '2'
+				Form drainerForm
+				Form draineeForm
+			locals count: '4'
+				Bool ::temp0
+				None ::NoneVar
+				Float ::temp2
+				Float ::temp3
+			instructions count: '12'
+				opcode: 'assign', args: [ident(drainStarted), boolean(00)]
+				opcode: 'callmethod', args: [ident(HasKeyword), ident(draineeForm), ident(::temp0), integer(1), ident(::blacklistedVictim_var)]
+				opcode: 'jmpf', args: [ident(::temp0), integer(2)]
+				opcode: 'ret', args: [none]
+				opcode: 'jmpf', args: [ident(drainingToDeath), integer(3)]
+				opcode: 'callmethod', args: [ident(EndDrainToDeath), ident(self), ident(::NoneVar), integer(2), ident(drainerForm), ident(draineeForm)]
+				opcode: 'jmp', args: [integer(3)]
+				opcode: 'jmpf', args: [ident(draining), integer(2)]
+				opcode: 'callmethod', args: [ident(EndNormalDrain), ident(self), ident(::NoneVar), integer(2), ident(drainerForm), ident(draineeForm)]
+				opcode: 'propget', args: [ident(playerEnergyCurrent), ident(::energyHandler_var), ident(::temp2)]
+				opcode: 'propget', args: [ident(playerEnergyMax), ident(::energyHandler_var), ident(::temp3)]
+				opcode: 'callmethod', args: [ident(energyUpdated), ident(self), ident(::NoneVar), integer(2), ident(::temp2), ident(::temp3)]
+			
+			name: 'NormalDrain'
+			typ: 'None'
+			doc: ''
+			user_flags(0x0): []
+			flags(0x00): []
+			params count: '4'
+				Form drainerForm
+				Form draineeForm
+				String draineeName
+				Float arousal
+			locals count: '11'
+				Actor drainee
+				Actor ::temp1
+				Int ::temp2
+				Form ::temp3
+				Float[] drainAmounts
+				Float[] ::temp5
+				None ::NoneVar
+				Float ::temp7
+				Float energyConversionMult
+				Float ::temp9
+				Float ::temp10
+			instructions count: '25'
+				opcode: 'cast', args: [ident(::temp1), ident(draineeForm)]
+				opcode: 'assign', args: [ident(drainee), ident(::temp1)]
+				opcode: 'cast', args: [ident(::temp3), ident(drainee)]
+				opcode: 'callstatic', args: [ident(StorageUtil), ident(SetIntValue), ident(::temp2), integer(3), ident(::temp3), string('CoL_activeParticipant'), integer(1)]
+				opcode: 'callmethod', args: [ident(CalculateDrainAmount), ident(self), ident(::temp5), integer(2), ident(drainee), ident(arousal)]
+				opcode: 'assign', args: [ident(drainAmounts), ident(::temp5)]
+				opcode: 'array_getelement', args: [ident(::temp7), ident(drainAmounts), integer(0)]
+				opcode: 'callmethod', args: [ident(processMorbidRecovery), ident(self), ident(::NoneVar), integer(1), ident(::temp7)]
+				opcode: 'callmethod', args: [ident(applyDrainSpell), ident(self), ident(::NoneVar), integer(2), ident(drainee), ident(drainAmounts)]
+				opcode: 'array_getelement', args: [ident(::temp7), ident(drainAmounts), integer(0)]
+				opcode: 'callmethod', args: [ident(gainXP), ident(::levelHandler_var), ident(::NoneVar), integer(2), ident(::temp7), boolean(00)]
+				opcode: 'propget', args: [ident(energyConversionRate), ident(::configHandler_var), ident(::temp7)]
+				opcode: 'propget', args: [ident(efficientFeeder), ident(::CoL_var), ident(::temp2)]
+				opcode: 'cast', args: [ident(::temp9), ident(::temp2)]
+				opcode: 'fmul', args: [ident(::temp9), float(0.1), ident(::temp9)]
+				opcode: 'propget', args: [ident(energyConversionRate), ident(::configHandler_var), ident(::temp10)]
+				opcode: 'fmul', args: [ident(::temp9), ident(::temp9), ident(::temp10)]
+				opcode: 'fadd', args: [ident(::temp7), ident(::temp7), ident(::temp9)]
+				opcode: 'assign', args: [ident(energyConversionMult), ident(::temp7)]
+				opcode: 'propget', args: [ident(playerEnergyCurrent), ident(::energyHandler_var), ident(::temp7)]
+				opcode: 'array_getelement', args: [ident(::temp9), ident(drainAmounts), integer(0)]
+				opcode: 'fmul', args: [ident(::temp9), ident(::temp9), ident(energyConversionMult)]
+				opcode: 'fadd', args: [ident(::temp7), ident(::temp7), ident(::temp9)]
+				opcode: 'propset', args: [ident(playerEnergyCurrent), ident(::energyHandler_var), ident(::temp7)]
+				opcode: 'callmethod', args: [ident(doVampireDrain), ident(self), ident(::NoneVar), integer(1), ident(drainee)]
+			
+			name: 'EndNormalDrain'
+			typ: 'None'
+			doc: ''
+			user_flags(0x0): []
+			flags(0x00): []
+			params count: '2'
+				Form drainerForm
+				Form draineeForm
+			locals count: '6'
+				None ::NoneVar
+				String ::temp1
+				ActorBase ::temp2
+				Actor ::temp3
+				Bool ::temp4
+				Faction ::temp5
+			instructions count: '12'
+				opcode: 'cast', args: [ident(::temp3), ident(draineeForm)]
+				opcode: 'callmethod', args: [ident(GetActorBase), ident(::temp3), ident(::temp2), integer(0)]
+				opcode: 'callmethod', args: [ident(GetName), ident(::temp2), ident(::temp1), integer(0)]
+				opcode: 'strcat', args: [ident(::temp1), string('Recieved End Drain Event for '), ident(::temp1)]
+				opcode: 'callmethod', args: [ident(Log), ident(self), ident(::NoneVar), integer(1), ident(::temp1)]
+				opcode: 'callstatic', args: [ident(StorageUtil), ident(UnsetIntValue), ident(::temp4), integer(2), ident(draineeForm), string('CoL_activeParticipant')]
+				opcode: 'callmethod', args: [ident(HasKeyword), ident(draineeForm), ident(::temp4), integer(1), ident(::blacklistedVictim_var)]
+				opcode: 'jmpf', args: [ident(::temp4), integer(2)]
+				opcode: 'ret', args: [none]
+				opcode: 'cast', args: [ident(::temp3), ident(draineeForm)]
+				opcode: 'propget', args: [ident(drainVictimFaction), ident(::CoL_var), ident(::temp5)]
+				opcode: 'callmethod', args: [ident(AddToFaction), ident(::temp3), ident(::NoneVar), integer(1), ident(::temp5)]
+			
+			name: 'DrainToDeath'
+			typ: 'None'
+			doc: ''
+			user_flags(0x0): []
+			flags(0x00): []
+			params count: '4'
+				Form drainerForm
+				Form draineeForm
+				String draineeName
+				Float arousal
+			locals count: '18'
+				Actor drainee
+				Actor ::temp1
+				Int ::temp2
+				Bool ::temp3
+				None ::NoneVar
+				Actor[] ::temp5
+				Float[] drainAmounts
+				Float[] ::temp7
+				Float ::temp8
+				String notifyMsg
+				String ::temp10
+				Form ::temp11
+				Faction ::temp12
+				Float energyConversionMult
+				Float ::temp14
+				Float ::temp15
+				Float finalDrainToDeathMult
+				Perk ::temp17
+			instructions count: '85'
+				opcode: 'cast', args: [ident(::temp1), ident(draineeForm)]
+				opcode: 'assign', args: [ident(drainee), ident(::temp1)]
+				opcode: 'array_findelement', args: [ident(drainToDeathVictim), ident(::temp2), ident(drainee), integer(0)]
+				opcode: 'cmp_eq', args: [ident(::temp3), ident(::temp2), integer(-1)]
+				opcode: 'not', args: [ident(::temp3), ident(::temp3)]
+				opcode: 'jmpf', args: [ident(::temp3), integer(4)]
+				opcode: 'callmethod', args: [ident(Log), ident(self), ident(::NoneVar), integer(1), string('Victim has already been drained to death')]
+				opcode: 'ret', args: [none]
+				opcode: 'jmp', args: [integer(3)]
+				opcode: 'callstatic', args: [ident(PapyrusUtil), ident(PushActor), ident(::temp5), integer(2), ident(drainToDeathVictim), ident(drainee)]
+				opcode: 'assign', args: [ident(drainToDeathVictim), ident(::temp5)]
+				opcode: 'callmethod', args: [ident(CalculateDrainAmount), ident(self), ident(::temp7), integer(2), ident(drainee), ident(arousal)]
+				opcode: 'assign', args: [ident(drainAmounts), ident(::temp7)]
+				opcode: 'array_getelement', args: [ident(::temp8), ident(drainAmounts), integer(0)]
+				opcode: 'callmethod', args: [ident(processMorbidRecovery), ident(self), ident(::NoneVar), integer(1), ident(::temp8)]
+				opcode: 'callmethod', args: [ident(isEssential), ident(drainee), ident(::temp3), integer(0)]
+				opcode: 'jmpf', args: [ident(::temp3), integer(20)]
+				opcode: 'callmethod', args: [ident(Log), ident(self), ident(::NoneVar), integer(1), string('Victim is essential')]
+				opcode: 'callmethod', args: [ident(GetBaseObject), ident(drainee), ident(::temp11), integer(0)]
+				opcode: 'callmethod', args: [ident(GetName), ident(::temp11), ident(::temp10), integer(0)]
+				opcode: 'strcat', args: [ident(::temp10), ident(::temp10), string(' is protected by the weave of fate')]
+				opcode: 'assign', args: [ident(notifyMsg), ident(::temp10)]
+				opcode: 'propget', args: [ident(drainVictimFaction), ident(::CoL_var), ident(::temp12)]
+				opcode: 'callmethod', args: [ident(IsInFaction), ident(drainee), ident(::temp3), integer(1), ident(::temp12)]
+				opcode: 'jmpf', args: [ident(::temp3), integer(7)]
+				opcode: 'callmethod', args: [ident(Log), ident(self), ident(::NoneVar), integer(1), string('Victim has been drained')]
+				opcode: 'strcat', args: [ident(::temp10), ident(notifyMsg), string(' and cannot be drained again')]
+				opcode: 'assign', args: [ident(notifyMsg), ident(::temp10)]
+				opcode: 'callstatic', args: [ident(Debug), ident(Notification), ident(::NoneVar), integer(1), ident(notifyMsg)]
+				opcode: 'ret', args: [none]
+				opcode: 'jmp', args: [integer(4)]
+				opcode: 'cast', args: [ident(::temp11), ident(drainee)]
+				opcode: 'callstatic', args: [ident(StorageUtil), ident(SetIntValue), ident(::temp2), integer(3), ident(::temp11), string('CoL_activeParticipant'), integer(1)]
+				opcode: 'callmethod', args: [ident(applyDrainSpell), ident(self), ident(::NoneVar), integer(2), ident(drainee), ident(drainAmounts)]
+				opcode: 'callstatic', args: [ident(Debug), ident(Notification), ident(::NoneVar), integer(1), ident(notifyMsg)]
+				opcode: 'jmp', args: [integer(4)]
+				opcode: 'cast', args: [ident(::temp8), integer(1)]
+				opcode: 'cast', args: [ident(::temp1), ident(drainerForm)]
+				opcode: 'callmethod', args: [ident(Play), ident(::drainToDeathVFX_var), ident(::NoneVar), integer(3), ident(drainee), ident(::temp8), ident(::temp1)]
+				opcode: 'propget', args: [ident(energyConversionRate), ident(::configHandler_var), ident(::temp8)]
+				opcode: 'propget', args: [ident(efficientFeeder), ident(::CoL_var), ident(::temp2)]
+				opcode: 'cast', args: [ident(::temp14), ident(::temp2)]
+				opcode: 'fmul', args: [ident(::temp14), float(0.1), ident(::temp14)]
+				opcode: 'propget', args: [ident(energyConversionRate), ident(::configHandler_var), ident(::temp15)]
+				opcode: 'fmul', args: [ident(::temp14), ident(::temp14), ident(::temp15)]
+				opcode: 'fadd', args: [ident(::temp8), ident(::temp8), ident(::temp14)]
+				opcode: 'assign', args: [ident(energyConversionMult), ident(::temp8)]
+				opcode: 'propget', args: [ident(drainToDeathMult), ident(::configHandler_var), ident(::temp8)]
+				opcode: 'assign', args: [ident(finalDrainToDeathMult), ident(::temp8)]
+				opcode: 'propget', args: [ident(playerRef), ident(::CoL_var), ident(::temp1)]
+				opcode: 'array_getelement', args: [ident(::temp17), ident(::DeadlyRevelry_var), integer(2)]
+				opcode: 'callmethod', args: [ident(HasPerk), ident(::temp1), ident(::temp3), integer(1), ident(::temp17)]
+				opcode: 'jmpf', args: [ident(::temp3), integer(7)]
+				opcode: 'propget', args: [ident(drainToDeathMult), ident(::configHandler_var), ident(::temp8)]
+				opcode: 'cast', args: [ident(::temp14), integer(1)]
+				opcode: 'fmul', args: [ident(::temp8), ident(::temp8), ident(::temp14)]
+				opcode: 'fadd', args: [ident(::temp8), ident(finalDrainToDeathMult), ident(::temp8)]
+				opcode: 'assign', args: [ident(finalDrainToDeathMult), ident(::temp8)]
+				opcode: 'jmp', args: [integer(18)]
+				opcode: 'propget', args: [ident(playerRef), ident(::CoL_var), ident(::temp1)]
+				opcode: 'array_getelement', args: [ident(::temp17), ident(::DeadlyRevelry_var), integer(1)]
+				opcode: 'callmethod', args: [ident(HasPerk), ident(::temp1), ident(::temp3), integer(1), ident(::temp17)]
+				opcode: 'jmpf', args: [ident(::temp3), integer(6)]
+				opcode: 'propget', args: [ident(drainToDeathMult), ident(::configHandler_var), ident(::temp8)]
+				opcode: 'fmul', args: [ident(::temp8), ident(::temp8), float(0.5)]
+				opcode: 'fadd', args: [ident(::temp8), ident(finalDrainToDeathMult), ident(::temp8)]
+				opcode: 'assign', args: [ident(finalDrainToDeathMult), ident(::temp8)]
+				opcode: 'jmp', args: [integer(9)]
+				opcode: 'propget', args: [ident(playerRef), ident(::CoL_var), ident(::temp1)]
+				opcode: 'array_getelement', args: [ident(::temp17), ident(::DeadlyRevelry_var), integer(0)]
+				opcode: 'callmethod', args: [ident(HasPerk), ident(::temp1), ident(::temp3), integer(1), ident(::temp17)]
+				opcode: 'jmpf', args: [ident(::temp3), integer(5)]
+				opcode: 'propget', args: [ident(drainToDeathMult), ident(::configHandler_var), ident(::temp8)]
+				opcode: 'fmul', args: [ident(::temp8), ident(::temp8), float(0.25)]
+				opcode: 'fadd', args: [ident(::temp8), ident(finalDrainToDeathMult), ident(::temp8)]
+				opcode: 'assign', args: [ident(finalDrainToDeathMult), ident(::temp8)]
+				opcode: 'propget', args: [ident(playerEnergyCurrent), ident(::energyHandler_var), ident(::temp8)]
+				opcode: 'array_getelement', args: [ident(::temp14), ident(drainAmounts), integer(0)]
+				opcode: 'fmul', args: [ident(::temp14), ident(::temp14), ident(energyConversionMult)]
+				opcode: 'fmul', args: [ident(::temp14), ident(::temp14), ident(finalDrainToDeathMult)]
+				opcode: 'fadd', args: [ident(::temp8), ident(::temp8), ident(::temp14)]
+				opcode: 'propset', args: [ident(playerEnergyCurrent), ident(::energyHandler_var), ident(::temp8)]
+				opcode: 'array_getelement', args: [ident(::temp8), ident(drainAmounts), integer(0)]
+				opcode: 'callmethod', args: [ident(gainXP), ident(::levelHandler_var), ident(::NoneVar), integer(2), ident(::temp8), boolean(01)]
+				opcode: 'callmethod', args: [ident(doVampireDrain), ident(self), ident(::NoneVar), integer(1), ident(drainee)]
+			
+			name: 'EndDrainToDeath'
+			typ: 'None'
+			doc: ''
+			user_flags(0x0): []
+			flags(0x00): []
+			params count: '2'
+				Form drainerForm
+				Form draineeForm
+			locals count: '15'
+				None ::NoneVar
+				Float ::temp1
+				Actor drainee
+				Actor ::temp3
+				Actor drainer
+				String draineeName
+				String ::temp6
+				Form ::temp7
+				ActorBase ::temp8
+				Bool ::temp9
+				ObjectReference ::temp10
+				ObjectReference ::temp11
+				Faction ::temp12
+				Float ::temp13
+				Bool ::temp14
+			instructions count: '51'
+				opcode: 'propget', args: [ident(drainToDeathDelay), ident(::configHandler_var), ident(::temp1)]
+				opcode: 'callstatic', args: [ident(Utility), ident(Wait), ident(::NoneVar), integer(1), ident(::temp1)]
+				opcode: 'cast', args: [ident(::temp3), ident(draineeForm)]
+				opcode: 'assign', args: [ident(drainee), ident(::temp3)]
+				opcode: 'cast', args: [ident(::temp3), ident(drainerForm)]
+				opcode: 'assign', args: [ident(drainer), ident(::temp3)]
+				opcode: 'callmethod', args: [ident(GetBaseObject), ident(drainee), ident(::temp7), integer(0)]
+				opcode: 'cast', args: [ident(::temp8), ident(::temp7)]
+				opcode: 'callmethod', args: [ident(GetName), ident(::temp8), ident(::temp6), integer(0)]
+				opcode: 'assign', args: [ident(draineeName), ident(::temp6)]
+				opcode: 'propget', args: [ident(playerRef), ident(::CoL_var), ident(::temp3)]
+				opcode: 'callmethod', args: [ident(HasPerk), ident(::temp3), ident(::temp9), integer(1), ident(::EssenceExtraction_var)]
+				opcode: 'jmpf', args: [ident(::temp9), integer(5)]
+				opcode: 'propget', args: [ident(playerRef), ident(::CoL_var), ident(::temp3)]
+				opcode: 'cast', args: [ident(::temp10), ident(::temp3)]
+				opcode: 'cast', args: [ident(::temp11), ident(drainee)]
+				opcode: 'callmethod', args: [ident(Cast), ident(::soulTrap_var), ident(::NoneVar), integer(2), ident(::temp10), ident(::temp11)]
+				opcode: 'strcat', args: [ident(::temp6), string('Recieved End Drain To Death Event for '), ident(draineeName)]
+				opcode: 'callmethod', args: [ident(Log), ident(self), ident(::NoneVar), integer(1), ident(::temp6)]
+				opcode: 'strcat', args: [ident(::temp6), string('Killing '), ident(draineeName)]
+				opcode: 'callmethod', args: [ident(Log), ident(self), ident(::NoneVar), integer(1), ident(::temp6)]
+				opcode: 'callmethod', args: [ident(isEssential), ident(drainee), ident(::temp9), integer(0)]
+				opcode: 'jmpf', args: [ident(::temp9), integer(17)]
+				opcode: 'callmethod', args: [ident(Log), ident(self), ident(::NoneVar), integer(1), string('Can't kill essential. Dealing damage instead')]
+				opcode: 'propget', args: [ident(drainVictimFaction), ident(::CoL_var), ident(::temp12)]
+				opcode: 'callmethod', args: [ident(IsInFaction), ident(drainee), ident(::temp9), integer(1), ident(::temp12)]
+				opcode: 'jmpf', args: [ident(::temp9), integer(3)]
+				opcode: 'callmethod', args: [ident(Log), ident(self), ident(::NoneVar), integer(1), string('Victim already drained. Skipping...')]
+				opcode: 'ret', args: [none]
+				opcode: 'callmethod', args: [ident(Log), ident(self), ident(::NoneVar), integer(1), string('Can't kill essential. Dealing damage instead')]
+				opcode: 'callmethod', args: [ident(GetActorValue), ident(drainee), ident(::temp1), integer(1), string('Health')]
+				opcode: 'cast', args: [ident(::temp13), integer(1)]
+				opcode: 'fadd', args: [ident(::temp1), ident(::temp1), ident(::temp13)]
+				opcode: 'callmethod', args: [ident(DamageActorValue), ident(drainee), ident(::NoneVar), integer(2), string('Health'), ident(::temp1)]
+				opcode: 'callstatic', args: [ident(StorageUtil), ident(UnsetIntValue), ident(::temp9), integer(2), ident(draineeForm), string('CoL_activeParticipant')]
+				opcode: 'cast', args: [ident(::temp3), ident(draineeForm)]
+				opcode: 'propget', args: [ident(drainVictimFaction), ident(::CoL_var), ident(::temp12)]
+				opcode: 'callmethod', args: [ident(AddToFaction), ident(::temp3), ident(::NoneVar), integer(1), ident(::temp12)]
+				opcode: 'ret', args: [none]
+				opcode: 'propget', args: [ident(drainToDeathCrime), ident(::configHandler_var), ident(::temp9)]
+				opcode: 'assign', args: [ident(::temp9), ident(::temp9)]
+				opcode: 'jmpf', args: [ident(::temp9), integer(3)]
+				opcode: 'callmethod', args: [ident(DrainerIsDetected), ident(self), ident(::temp14), integer(2), ident(drainer), ident(drainee)]
+				opcode: 'assign', args: [ident(::temp9), ident(::temp14)]
+				opcode: 'jmpf', args: [ident(::temp9), integer(4)]
+				opcode: 'callmethod', args: [ident(Log), ident(self), ident(::NoneVar), integer(1), string('Blaming drainer')]
+				opcode: 'callmethod', args: [ident(Kill), ident(drainee), ident(::NoneVar), integer(1), ident(drainer)]
+				opcode: 'jmp', args: [integer(4)]
+				opcode: 'callmethod', args: [ident(Log), ident(self), ident(::NoneVar), integer(1), string('No blame drain')]
+				opcode: 'cast', args: [ident(::temp3), none]
+				opcode: 'callmethod', args: [ident(KillSilent), ident(drainee), ident(::NoneVar), integer(1), ident(::temp3)]
+			
+			name: 'DrainerIsDetected'
+			typ: 'Bool'
+			doc: ''
+			user_flags(0x0): []
+			flags(0x00): []
+			params count: '2'
+				Actor drainer
+				Actor drainee
+			locals count: '6'
+				Actor[] detectors
+				Actor[] ::temp1
+				Int i
+				Int ::temp3
+				Bool ::temp4
+				Actor ::temp5
+			instructions count: '14'
+				opcode: 'callstatic', args: [ident(SPE_Actor), ident(GetDetectedBy), ident(::temp1), integer(1), ident(drainer)]
+				opcode: 'assign', args: [ident(detectors), ident(::temp1)]
+				opcode: 'assign', args: [ident(i), integer(0)]
+				opcode: 'array_length', args: [ident(::temp3), ident(detectors)]
+				opcode: 'cmp_lt', args: [ident(::temp4), ident(i), ident(::temp3)]
+				opcode: 'jmpf', args: [ident(::temp4), integer(8)]
+				opcode: 'array_getelement', args: [ident(::temp5), ident(detectors), ident(i)]
+				opcode: 'callmethod', args: [ident(IsValidDetector), ident(self), ident(::temp4), integer(3), ident(::temp5), ident(drainer), ident(drainee)]
+				opcode: 'jmpf', args: [ident(::temp4), integer(2)]
+				opcode: 'ret', args: [boolean(01)]
+				opcode: 'iadd', args: [ident(::temp3), ident(i), integer(1)]
+				opcode: 'assign', args: [ident(i), ident(::temp3)]
+				opcode: 'jmp', args: [integer(-9)]
+				opcode: 'ret', args: [boolean(00)]
+			
+			name: 'IsValidDetector'
+			typ: 'Bool'
+			doc: ''
+			user_flags(0x0): []
+			flags(0x00): []
+			params count: '3'
+				Actor detector
+				Actor drainer
+				Actor drainee
+			locals count: '10'
+				String detectorName
+				String ::temp1
+				ActorBase ::temp2
+				None ::NoneVar
+				Bool ::temp4
+				Int ::temp5
+				Form ::temp6
+				ObjectReference ::temp7
+				Float ::temp8
+				Float ::temp9
+			instructions count: '48'
+				opcode: 'callmethod', args: [ident(GetActorBase), ident(detector), ident(::temp2), integer(0)]
+				opcode: 'callmethod', args: [ident(GetName), ident(::temp2), ident(::temp1), integer(0)]
+				opcode: 'assign', args: [ident(detectorName), ident(::temp1)]
+				opcode: 'strcat', args: [ident(::temp1), string('Drainer is detected by: '), ident(detectorName)]
+				opcode: 'callmethod', args: [ident(Log), ident(self), ident(::NoneVar), integer(1), ident(::temp1)]
+				opcode: 'callstatic', args: [ident(SPE_Actor), ident(GetRaceType), ident(::temp1), integer(1), ident(detector)]
+				opcode: 'cmp_eq', args: [ident(::temp4), ident(::temp1), string('Human')]
+				opcode: 'not', args: [ident(::temp4), ident(::temp4)]
+				opcode: 'jmpf', args: [ident(::temp4), integer(4)]
+				opcode: 'strcat', args: [ident(::temp1), ident(detectorName), string(' is not Human')]
+				opcode: 'callmethod', args: [ident(Log), ident(self), ident(::NoneVar), integer(1), ident(::temp1)]
+				opcode: 'ret', args: [boolean(00)]
+				opcode: 'cmp_eq', args: [ident(::temp4), ident(detector), ident(drainee)]
+				opcode: 'jmpf', args: [ident(::temp4), integer(4)]
+				opcode: 'strcat', args: [ident(::temp1), ident(detectorName), string(' is drainee')]
+				opcode: 'callmethod', args: [ident(Log), ident(self), ident(::NoneVar), integer(1), ident(::temp1)]
+				opcode: 'ret', args: [boolean(00)]
+				opcode: 'callmethod', args: [ident(IsPlayerTeammate), ident(detector), ident(::temp4), integer(0)]
+				opcode: 'jmpf', args: [ident(::temp4), integer(4)]
+				opcode: 'strcat', args: [ident(::temp1), ident(detectorName), string(' is a teammate')]
+				opcode: 'callmethod', args: [ident(Log), ident(self), ident(::NoneVar), integer(1), ident(::temp1)]
+				opcode: 'ret', args: [boolean(00)]
+				opcode: 'cast', args: [ident(::temp6), ident(detector)]
+				opcode: 'callstatic', args: [ident(StorageUtil), ident(GetIntValue), ident(::temp5), integer(3), ident(::temp6), string('CoL_activeParticipant'), integer(0)]
+				opcode: 'cast', args: [ident(::temp4), ident(::temp5)]
+				opcode: 'jmpf', args: [ident(::temp4), integer(4)]
+				opcode: 'strcat', args: [ident(::temp1), ident(detectorName), string(' is an active participant')]
+				opcode: 'callmethod', args: [ident(Log), ident(self), ident(::NoneVar), integer(1), ident(::temp1)]
+				opcode: 'ret', args: [boolean(00)]
+				opcode: 'cast', args: [ident(::temp7), ident(drainer)]
+				opcode: 'callmethod', args: [ident(HasLoS), ident(detector), ident(::temp4), integer(1), ident(::temp7)]
+				opcode: 'not', args: [ident(::temp4), ident(::temp4)]
+				opcode: 'jmpf', args: [ident(::temp4), integer(4)]
+				opcode: 'strcat', args: [ident(::temp1), ident(detectorName), string(' does not have LOS')]
+				opcode: 'callmethod', args: [ident(Log), ident(self), ident(::NoneVar), integer(1), ident(::temp1)]
+				opcode: 'ret', args: [boolean(00)]
+				opcode: 'cast', args: [ident(::temp7), ident(drainer)]
+				opcode: 'callmethod', args: [ident(GetDistance), ident(detector), ident(::temp8), integer(1), ident(::temp7)]
+				opcode: 'propget', args: [ident(drainToDeathDetectionRange), ident(::configHandler_var), ident(::temp5)]
+				opcode: 'cast', args: [ident(::temp9), ident(::temp5)]
+				opcode: 'cmp_gt', args: [ident(::temp4), ident(::temp8), ident(::temp9)]
+				opcode: 'jmpf', args: [ident(::temp4), integer(4)]
+				opcode: 'strcat', args: [ident(::temp1), ident(detectorName), string(' is too far away')]
+				opcode: 'callmethod', args: [ident(Log), ident(self), ident(::NoneVar), integer(1), ident(::temp1)]
+				opcode: 'ret', args: [boolean(00)]
+				opcode: 'strcat', args: [ident(::temp1), ident(detectorName), string(' is a valid detector')]
+				opcode: 'callmethod', args: [ident(Log), ident(self), ident(::NoneVar), integer(1), ident(::temp1)]
+				opcode: 'ret', args: [boolean(01)]
+			
+			name: 'doVampireDrain'
+			typ: 'None'
+			doc: ''
+			user_flags(0x0): []
+			flags(0x00): []
+			params count: '1'
+				Actor drainee
+			locals count: '4'
+				Actor ::temp0
+				Bool ::temp1
+				Bool ::temp2
+				None ::NoneVar
+			instructions count: '14'
+				opcode: 'cast', args: [ident(::temp0), none]
+				opcode: 'cmp_eq', args: [ident(::temp1), ident(drainee), ident(::temp0)]
+				opcode: 'not', args: [ident(::temp1), ident(::temp1)]
+				opcode: 'assign', args: [ident(::temp1), ident(::temp1)]
+				opcode: 'jmpf', args: [ident(::temp1), integer(4)]
+				opcode: 'propget', args: [ident(playerRef), ident(::CoL_var), ident(::temp0)]
+				opcode: 'callmethod', args: [ident(HasKeyword), ident(::temp0), ident(::temp2), integer(1), ident(::vampireKeyword_var)]
+				opcode: 'assign', args: [ident(::temp1), ident(::temp2)]
+				opcode: 'assign', args: [ident(::temp1), ident(::temp1)]
+				opcode: 'jmpf', args: [ident(::temp1), integer(3)]
+				opcode: 'propget', args: [ident(drainFeedsVampire), ident(::configHandler_var), ident(::temp2)]
+				opcode: 'assign', args: [ident(::temp1), ident(::temp2)]
+				opcode: 'jmpf', args: [ident(::temp1), integer(2)]
+				opcode: 'callmethod', args: [ident(Feed), ident(::vampireHandler_var), ident(::NoneVar), integer(1), ident(drainee)]
+			
+			name: 'processMorbidRecovery'
+			typ: 'None'
+			doc: ''
+			user_flags(0x0): []
+			flags(0x00): []
+			params count: '1'
+				Float drainAmount
+			locals count: '8'
+				Float playerHealthMax
+				Float ::temp1
+				Actor ::temp2
+				Float playerStaminaMax
+				Float playerMagickaMax
+				Bool ::temp5
+				Perk ::temp6
+				None ::NoneVar
+			instructions count: '36'
+				opcode: 'propget', args: [ident(playerRef), ident(::CoL_var), ident(::temp2)]
+				opcode: 'callmethod', args: [ident(GetActorValueMax), ident(::temp2), ident(::temp1), integer(1), string('Health')]
+				opcode: 'assign', args: [ident(playerHealthMax), ident(::temp1)]
+				opcode: 'propget', args: [ident(playerRef), ident(::CoL_var), ident(::temp2)]
+				opcode: 'callmethod', args: [ident(GetActorValueMax), ident(::temp2), ident(::temp1), integer(1), string('Stamina')]
+				opcode: 'assign', args: [ident(playerStaminaMax), ident(::temp1)]
+				opcode: 'propget', args: [ident(playerRef), ident(::CoL_var), ident(::temp2)]
+				opcode: 'callmethod', args: [ident(GetActorValueMax), ident(::temp2), ident(::temp1), integer(1), string('Magicka')]
+				opcode: 'assign', args: [ident(playerMagickaMax), ident(::temp1)]
+				opcode: 'propget', args: [ident(playerRef), ident(::CoL_var), ident(::temp2)]
+				opcode: 'array_getelement', args: [ident(::temp6), ident(::MorbidRecovery_var), integer(1)]
+				opcode: 'callmethod', args: [ident(HasPerk), ident(::temp2), ident(::temp5), integer(1), ident(::temp6)]
+				opcode: 'jmpf', args: [ident(::temp5), integer(8)]
+				opcode: 'propget', args: [ident(playerRef), ident(::CoL_var), ident(::temp2)]
+				opcode: 'callmethod', args: [ident(RestoreActorValue), ident(::temp2), ident(::NoneVar), integer(2), string('Health'), ident(playerHealthMax)]
+				opcode: 'propget', args: [ident(playerRef), ident(::CoL_var), ident(::temp2)]
+				opcode: 'callmethod', args: [ident(RestoreActorValue), ident(::temp2), ident(::NoneVar), integer(2), string('Stamina'), ident(playerStaminaMax)]
+				opcode: 'propget', args: [ident(playerRef), ident(::CoL_var), ident(::temp2)]
+				opcode: 'callmethod', args: [ident(RestoreActorValue), ident(::temp2), ident(::NoneVar), integer(2), string('Magicka'), ident(playerMagickaMax)]
+				opcode: 'jmp', args: [integer(17)]
+				opcode: 'propget', args: [ident(playerRef), ident(::CoL_var), ident(::temp2)]
+				opcode: 'array_getelement', args: [ident(::temp6), ident(::MorbidRecovery_var), integer(0)]
+				opcode: 'callmethod', args: [ident(HasPerk), ident(::temp2), ident(::temp5), integer(1), ident(::temp6)]
+				opcode: 'jmpf', args: [ident(::temp5), integer(13)]
+				opcode: 'propget', args: [ident(playerRef), ident(::CoL_var), ident(::temp2)]
+				opcode: 'cast', args: [ident(::temp1), integer(2)]
+				opcode: 'fdiv', args: [ident(::temp1), ident(playerHealthMax), ident(::temp1)]
+				opcode: 'callmethod', args: [ident(RestoreActorValue), ident(::temp2), ident(::NoneVar), integer(2), string('Health'), ident(::temp1)]
+				opcode: 'propget', args: [ident(playerRef), ident(::CoL_var), ident(::temp2)]
+				opcode: 'cast', args: [ident(::temp1), integer(2)]
+				opcode: 'fdiv', args: [ident(::temp1), ident(playerStaminaMax), ident(::temp1)]
+				opcode: 'callmethod', args: [ident(RestoreActorValue), ident(::temp2), ident(::NoneVar), integer(2), string('Stamina'), ident(::temp1)]
+				opcode: 'propget', args: [ident(playerRef), ident(::CoL_var), ident(::temp2)]
+				opcode: 'cast', args: [ident(::temp1), integer(2)]
+				opcode: 'fdiv', args: [ident(::temp1), ident(playerMagickaMax), ident(::temp1)]
+				opcode: 'callmethod', args: [ident(RestoreActorValue), ident(::temp2), ident(::NoneVar), integer(2), string('Magicka'), ident(::temp1)]
+			
+			name: 'applyDrainSpell'
+			typ: 'None'
+			doc: ''
+			user_flags(0x0): []
+			flags(0x00): []
+			params count: '2'
+				Actor drainee
+				Float[] drainAmounts
+			locals count: '11'
+				None ::NoneVar
+				Actor ::temp1
+				Bool ::temp2
+				Bool ::temp3
+				Spell ::temp4
+				Float drainDuration
+				Float ::temp6
+				Float ::temp7
+				Float removalday
+				GlobalVariable ::temp9
+				Form ::temp10
+			instructions count: '34'
+				opcode: 'callstatic', args: [ident(Utility), ident(Wait), ident(::NoneVar), integer(1), float(1.0)]
+				opcode: 'cast', args: [ident(::temp1), none]
+				opcode: 'cmp_eq', args: [ident(::temp2), ident(drainee), ident(::temp1)]
+				opcode: 'assign', args: [ident(::temp2), ident(::temp2)]
+				opcode: 'jmpt', args: [ident(::temp2), integer(4)]
+				opcode: 'callmethod', args: [ident(Is3DLoaded), ident(drainee), ident(::temp3), integer(0)]
+				opcode: 'not', args: [ident(::temp3), ident(::temp3)]
+				opcode: 'assign', args: [ident(::temp2), ident(::temp3)]
+				opcode: 'jmpf', args: [ident(::temp2), integer(3)]
+				opcode: 'callmethod', args: [ident(Log), ident(self), ident(::NoneVar), integer(1), string('Drain spell skipped - victim unavailable after delay')]
+				opcode: 'ret', args: [none]
+				opcode: 'propget', args: [ident(drainHealthSpell), ident(::CoL_var), ident(::temp4)]
+				opcode: 'callmethod', args: [ident(RemoveSpell), ident(drainee), ident(::temp2), integer(1), ident(::temp4)]
+				opcode: 'propget', args: [ident(drainDurationInGameTime), ident(::configHandler_var), ident(::temp6)]
+				opcode: 'cast', args: [ident(::temp7), integer(24)]
+				opcode: 'fdiv', args: [ident(::temp6), ident(::temp6), ident(::temp7)]
+				opcode: 'assign', args: [ident(drainDuration), ident(::temp6)]
+				opcode: 'propget', args: [ident(playerRef), ident(::CoL_var), ident(::temp1)]
+				opcode: 'callmethod', args: [ident(HasPerk), ident(::temp1), ident(::temp2), integer(1), ident(::gentleDrainer_var)]
+				opcode: 'jmpf', args: [ident(::temp2), integer(4)]
+				opcode: 'cast', args: [ident(::temp6), integer(2)]
+				opcode: 'fdiv', args: [ident(::temp6), ident(drainDuration), ident(::temp6)]
+				opcode: 'assign', args: [ident(drainDuration), ident(::temp6)]
+				opcode: 'propget', args: [ident(GameDaysPassed), ident(::CoL_var), ident(::temp9)]
+				opcode: 'callmethod', args: [ident(GetValue), ident(::temp9), ident(::temp6), integer(0)]
+				opcode: 'fadd', args: [ident(::temp6), ident(::temp6), ident(drainDuration)]
+				opcode: 'assign', args: [ident(removalday), ident(::temp6)]
+				opcode: 'cast', args: [ident(::temp10), ident(drainee)]
+				opcode: 'array_getelement', args: [ident(::temp7), ident(drainAmounts), integer(1)]
+				opcode: 'callstatic', args: [ident(StorageUtil), ident(SetFloatValue), ident(::temp6), integer(3), ident(::temp10), string('CoL_drainAmount'), ident(::temp7)]
+				opcode: 'cast', args: [ident(::temp10), ident(drainee)]
+				opcode: 'callstatic', args: [ident(StorageUtil), ident(SetFloatValue), ident(::temp6), integer(3), ident(::temp10), string('CoL_drainRemovalDay'), ident(removalday)]
+				opcode: 'propget', args: [ident(drainHealthSpell), ident(::CoL_var), ident(::temp4)]
+				opcode: 'callmethod', args: [ident(AddSpell), ident(drainee), ident(::temp2), integer(2), ident(::temp4), boolean(00)]
+			
+			name: 'CalculateDrainAmount'
+			typ: 'Float[]'
+			doc: ''
+			user_flags(0x0): []
+			flags(0x00): []
+			params count: '2'
+				Actor drainVictim
+				Float arousal
+			locals count: '14'
+				Float[] returnValues
+				Float[] ::temp1
+				Float victimHealth
+				Float ::temp3
+				Float victimCurrentHealth
+				Float succubusArousal
+				Bool ::temp6
+				Actor ::temp7
+				None ::NoneVar
+				String ::temp9
+				Float drainAmount
+				Float ::temp11
+				Float existingDrain
+				Form ::temp13
+			instructions count: '60'
+				opcode: 'array_create', args: [ident(::temp1), integer(2)]
+				opcode: 'assign', args: [ident(returnValues), ident(::temp1)]
+				opcode: 'callmethod', args: [ident(GetBaseActorValue), ident(drainVictim), ident(::temp3), integer(1), string('Health')]
+				opcode: 'assign', args: [ident(victimHealth), ident(::temp3)]
+				opcode: 'callmethod', args: [ident(GetActorValue), ident(drainVictim), ident(::temp3), integer(1), string('Health')]
+				opcode: 'assign', args: [ident(victimCurrentHealth), ident(::temp3)]
+				opcode: 'assign', args: [ident(succubusArousal), float(0.0)]
+				opcode: 'propget', args: [ident(playerRef), ident(::CoL_var), ident(::temp7)]
+				opcode: 'callmethod', args: [ident(HasPerk), ident(::temp7), ident(::temp6), integer(1), ident(::slakeThirst_var)]
+				opcode: 'jmpf', args: [ident(::temp6), integer(7)]
+				opcode: 'propget', args: [ident(playerRef), ident(::CoL_var), ident(::temp7)]
+				opcode: 'callmethod', args: [ident(GetActorArousal), ident(::iArousal_var), ident(::temp3), integer(1), ident(::temp7)]
+				opcode: 'assign', args: [ident(succubusArousal), ident(::temp3)]
+				opcode: 'cast', args: [ident(::temp9), ident(succubusArousal)]
+				opcode: 'strcat', args: [ident(::temp9), string('Succubus Arousal: '), ident(::temp9)]
+				opcode: 'callmethod', args: [ident(Log), ident(self), ident(::NoneVar), integer(1), ident(::temp9)]
+				opcode: 'propget', args: [ident(healthDrainMult), ident(::configHandler_var), ident(::temp3)]
+				opcode: 'fmul', args: [ident(::temp3), ident(victimHealth), ident(::temp3)]
+				opcode: 'propget', args: [ident(drainArousalMult), ident(::configHandler_var), ident(::temp11)]
+				opcode: 'fmul', args: [ident(::temp11), ident(arousal), ident(::temp11)]
+				opcode: 'fadd', args: [ident(::temp3), ident(::temp3), ident(::temp11)]
+				opcode: 'propget', args: [ident(drainArousalMult), ident(::configHandler_var), ident(::temp11)]
+				opcode: 'fmul', args: [ident(::temp11), ident(succubusArousal), ident(::temp11)]
+				opcode: 'fadd', args: [ident(::temp3), ident(::temp3), ident(::temp11)]
+				opcode: 'assign', args: [ident(drainAmount), ident(::temp3)]
+				opcode: 'propget', args: [ident(minHealthPercent), ident(::configHandler_var), ident(::temp3)]
+				opcode: 'fmul', args: [ident(::temp3), ident(victimHealth), ident(::temp3)]
+				opcode: 'fsub', args: [ident(::temp3), ident(victimHealth), ident(::temp3)]
+				opcode: 'cmp_ge', args: [ident(::temp6), ident(drainAmount), ident(::temp3)]
+				opcode: 'jmpf', args: [ident(::temp6), integer(5)]
+				opcode: 'propget', args: [ident(minHealthPercent), ident(::configHandler_var), ident(::temp3)]
+				opcode: 'fmul', args: [ident(::temp3), ident(victimHealth), ident(::temp3)]
+				opcode: 'fsub', args: [ident(::temp3), ident(victimHealth), ident(::temp3)]
+				opcode: 'assign', args: [ident(drainAmount), ident(::temp3)]
+				opcode: 'array_setelement', args: [ident(returnValues), integer(0), ident(drainAmount)]
+				opcode: 'cast', args: [ident(::temp13), ident(drainVictim)]
+				opcode: 'callstatic', args: [ident(StorageUtil), ident(GetFloatValue), ident(::temp3), integer(3), ident(::temp13), string('CoL_drainAmount'), float(0.0)]
+				opcode: 'assign', args: [ident(existingDrain), ident(::temp3)]
+				opcode: 'cast', args: [ident(::temp3), integer(0)]
+				opcode: 'cmp_gt', args: [ident(::temp6), ident(existingDrain), ident(::temp3)]
+				opcode: 'jmpf', args: [ident(::temp6), integer(6)]
+				opcode: 'cast', args: [ident(::temp9), ident(existingDrain)]
+				opcode: 'strcat', args: [ident(::temp9), string('Existing drain value: '), ident(::temp9)]
+				opcode: 'callmethod', args: [ident(Log), ident(self), ident(::NoneVar), integer(1), ident(::temp9)]
+				opcode: 'fadd', args: [ident(::temp3), ident(drainAmount), ident(existingDrain)]
+				opcode: 'assign', args: [ident(drainAmount), ident(::temp3)]
+				opcode: 'propget', args: [ident(minHealthPercent), ident(::configHandler_var), ident(::temp3)]
+				opcode: 'fmul', args: [ident(::temp3), ident(victimHealth), ident(::temp3)]
+				opcode: 'fsub', args: [ident(::temp3), ident(victimHealth), ident(::temp3)]
+				opcode: 'cmp_ge', args: [ident(::temp6), ident(drainAmount), ident(::temp3)]
+				opcode: 'jmpf', args: [ident(::temp6), integer(5)]
+				opcode: 'propget', args: [ident(minHealthPercent), ident(::configHandler_var), ident(::temp3)]
+				opcode: 'fmul', args: [ident(::temp3), ident(victimHealth), ident(::temp3)]
+				opcode: 'fsub', args: [ident(::temp3), ident(victimHealth), ident(::temp3)]
+				opcode: 'assign', args: [ident(drainAmount), ident(::temp3)]
+				opcode: 'array_setelement', args: [ident(returnValues), integer(1), ident(drainAmount)]
+				opcode: 'cast', args: [ident(::temp9), ident(drainAmount)]
+				opcode: 'strcat', args: [ident(::temp9), string('Final Drain Amount: '), ident(::temp9)]
+				opcode: 'callmethod', args: [ident(Log), ident(self), ident(::NoneVar), integer(1), ident(::temp9)]
+				opcode: 'ret', args: [ident(returnValues)]
+			
+			name: 'energyUpdated'
+			typ: 'None'
+			doc: ''
+			user_flags(0x0): []
+			flags(0x00): []
+			params count: '2'
+				Float newEnergy
+				Float maxEnergy
+			locals count: '6'
+				Bool ::temp0
+				Bool ::temp1
+				Float energyPercentage
+				Float ::temp3
+				Float ::temp4
+				None ::NoneVar
+			instructions count: '54'
+				opcode: 'propget', args: [ident(deadlyDrainWhenTransformed), ident(::configHandler_var), ident(::temp0)]
+				opcode: 'assign', args: [ident(::temp0), ident(::temp0)]
+				opcode: 'jmpf', args: [ident(::temp0), integer(3)]
+				opcode: 'propget', args: [ident(isTransformed), ident(::CoL_var), ident(::temp1)]
+				opcode: 'assign', args: [ident(::temp0), ident(::temp1)]
+				opcode: 'jmpf', args: [ident(::temp0), integer(3)]
+				opcode: 'ret', args: [none]
+				opcode: 'jmp', args: [integer(3)]
+				opcode: 'jmpf', args: [ident(drainStarted), integer(2)]
+				opcode: 'ret', args: [none]
+				opcode: 'fdiv', args: [ident(::temp3), ident(newEnergy), ident(maxEnergy)]
+				opcode: 'cast', args: [ident(::temp4), integer(100)]
+				opcode: 'fmul', args: [ident(::temp3), ident(::temp3), ident(::temp4)]
+				opcode: 'assign', args: [ident(energyPercentage), ident(::temp3)]
+				opcode: 'propget', args: [ident(forcedDrainToDeathMinimum), ident(::configHandler_var), ident(::temp3)]
+				opcode: 'cast', args: [ident(::temp4), integer(-1)]
+				opcode: 'cmp_eq', args: [ident(::temp0), ident(::temp3), ident(::temp4)]
+				opcode: 'not', args: [ident(::temp0), ident(::temp0)]
+				opcode: 'assign', args: [ident(::temp0), ident(::temp0)]
+				opcode: 'jmpf', args: [ident(::temp0), integer(4)]
+				opcode: 'propget', args: [ident(forcedDrainToDeathMinimum), ident(::configHandler_var), ident(::temp3)]
+				opcode: 'cmp_le', args: [ident(::temp1), ident(energyPercentage), ident(::temp3)]
+				opcode: 'assign', args: [ident(::temp0), ident(::temp1)]
+				opcode: 'jmpf', args: [ident(::temp0), integer(3)]
+				opcode: 'assign', args: [ident(drainingToDeath), boolean(01)]
+				opcode: 'jmp', args: [integer(28)]
+				opcode: 'propget', args: [ident(forcedDrainMinimum), ident(::configHandler_var), ident(::temp3)]
+				opcode: 'cast', args: [ident(::temp4), integer(-1)]
+				opcode: 'cmp_eq', args: [ident(::temp0), ident(::temp3), ident(::temp4)]
+				opcode: 'not', args: [ident(::temp0), ident(::temp0)]
+				opcode: 'assign', args: [ident(::temp0), ident(::temp0)]
+				opcode: 'jmpf', args: [ident(::temp0), integer(4)]
+				opcode: 'propget', args: [ident(forcedDrainMinimum), ident(::configHandler_var), ident(::temp3)]
+				opcode: 'cmp_le', args: [ident(::temp1), ident(energyPercentage), ident(::temp3)]
+				opcode: 'assign', args: [ident(::temp0), ident(::temp1)]
+				opcode: 'jmpf', args: [ident(::temp0), integer(4)]
+				opcode: 'assign', args: [ident(drainingToDeath), boolean(00)]
+				opcode: 'assign', args: [ident(draining), boolean(01)]
+				opcode: 'jmp', args: [integer(15)]
+				opcode: 'propget', args: [ident(forcedDrainToDeathMinimum), ident(::configHandler_var), ident(::temp3)]
+				opcode: 'cast', args: [ident(::temp4), integer(-1)]
+				opcode: 'cmp_eq', args: [ident(::temp0), ident(::temp3), ident(::temp4)]
+				opcode: 'not', args: [ident(::temp0), ident(::temp0)]
+				opcode: 'assign', args: [ident(::temp0), ident(::temp0)]
+				opcode: 'jmpf', args: [ident(::temp0), integer(6)]
+				opcode: 'propget', args: [ident(forcedDrainMinimum), ident(::configHandler_var), ident(::temp3)]
+				opcode: 'cast', args: [ident(::temp4), integer(-1)]
+				opcode: 'cmp_eq', args: [ident(::temp1), ident(::temp3), ident(::temp4)]
+				opcode: 'not', args: [ident(::temp1), ident(::temp1)]
+				opcode: 'assign', args: [ident(::temp0), ident(::temp1)]
+				opcode: 'jmpf', args: [ident(::temp0), integer(3)]
+				opcode: 'assign', args: [ident(drainingToDeath), boolean(00)]
+				opcode: 'assign', args: [ident(draining), boolean(00)]
+				opcode: 'callmethod', args: [ident(CheckDraining), ident(self), ident(::NoneVar), integer(1), boolean(00)]
+			
+			name: 'ProcessTransform'
+			typ: 'None'
+			doc: ''
+			user_flags(0x0): []
+			flags(0x00): []
+			params count: '0'
+			locals count: '4'
+				Bool ::temp0
+				None ::NoneVar
+				Float ::temp2
+				Float ::temp3
+			instructions count: '12'
+				opcode: 'propget', args: [ident(deadlyDrainWhenTransformed), ident(::configHandler_var), ident(::temp0)]
+				opcode: 'jmpf', args: [ident(::temp0), integer(11)]
+				opcode: 'propget', args: [ident(isTransformed), ident(::CoL_var), ident(::temp0)]
+				opcode: 'jmpf', args: [ident(::temp0), integer(4)]
+				opcode: 'assign', args: [ident(drainingToDeath), boolean(01)]
+				opcode: 'callmethod', args: [ident(CheckDraining), ident(self), ident(::NoneVar), integer(1), boolean(01)]
+				opcode: 'jmp', args: [integer(6)]
+				opcode: 'assign', args: [ident(drainingToDeath), boolean(00)]
+				opcode: 'assign', args: [ident(draining), boolean(01)]
+				opcode: 'propget', args: [ident(playerEnergyCurrent), ident(::energyHandler_var), ident(::temp2)]
+				opcode: 'propget', args: [ident(playerEnergyMax), ident(::energyHandler_var), ident(::temp3)]
+				opcode: 'callmethod', args: [ident(energyUpdated), ident(self), ident(::NoneVar), integer(2), ident(::temp2), ident(::temp3)]
+			
+		
+============================================================
